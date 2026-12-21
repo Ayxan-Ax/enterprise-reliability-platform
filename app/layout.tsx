@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { AuthProvider } from "@/lib/contexts/AuthContext";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { GlobalErrorHandler } from "@/components/GlobalErrorHandler";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,16 +24,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <AuthProvider>
-          {children}
-          <Analytics />
-          <SpeedInsights />
-        </AuthProvider>
+  <AuthProvider>
+    <GlobalErrorHandler />
+    <ErrorBoundary category="ui" name="RootLayout">
+      {children}
+    </ErrorBoundary>
+    <Analytics />
+    <SpeedInsights />
+  </AuthProvider>
       </body>
     </html>
   );
