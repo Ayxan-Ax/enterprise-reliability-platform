@@ -53,7 +53,7 @@ export function OrderForm() {
     <button
       type="submit"
       disabled={isPending}
-      className="flex-1 bg-blue-500 text-white px-4 py-2 rounded-sm hover:bg-blue-600 disabled:opacity-50"
+      className="flex-1 bg-blue-500 text-white px-4 py-2 rounded-sm hover:bg-emerald-600 disabled:opacity-50"
     >
       {isPending ? "Göndərilir..." : "Sifariş et"}
     </button>

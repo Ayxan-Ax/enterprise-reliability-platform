@@ -9,8 +9,9 @@ import { FixedClock } from "@/components/FixedClient";
 
 export default function DashboardPage() {
   return (
-    <main className="min-h-screen bg-gray-50 text-black py-8 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl space-y-6">
+    <main className="min-h-screen text-black py-8 px-4 sm:px-6 lg:px-8">
+    <div className="mx-auto my-4 max-w-6xl rounded-2xl bg-gray-100 p-6 shadow-sm">
+
         <header className="flex items-center justify-between border-b border-gray-200 pb-4">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
@@ -18,9 +19,8 @@ export default function DashboardPage() {
               Məhsullar, sifarişlər və fəaliyyət tarixçəsi
             </p>
           </div>
-          <UserBar />
           <FixedClock/>
-          <BrokenClock/>
+          <UserBar />
         </header>
 
         <AdminOnly>
