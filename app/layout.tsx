@@ -5,6 +5,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GlobalErrorHandler } from "@/components/GlobalErrorHandler";
+import { MemoryMonitor } from "@/components/MemoryMonitor";
+import { HydrationMonitor } from "@/components/HydrationMonitor";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,6 +30,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
   <AuthProvider>
     <GlobalErrorHandler />
+    <MemoryMonitor />
+    <HydrationMonitor />
     <ErrorBoundary category="ui" name="RootLayout">
       {children}
     </ErrorBoundary>

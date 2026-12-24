@@ -4,6 +4,8 @@ import { OrderForm } from "@/components/OrderForm";
 import { ActivityFeed } from "@/components/ActivityFeed";
 import { UserBar } from "@/components/UserBar";
 import { AdminOnly } from "@/components/AdminOnly";
+import { BrokenClock } from "@/components/BrokenClock";
+import { FixedClock } from "@/components/FixedClient";
 
 export default function DashboardPage() {
   return (
@@ -17,6 +19,8 @@ export default function DashboardPage() {
             </p>
           </div>
           <UserBar />
+          <FixedClock/>
+          <BrokenClock/>
         </header>
 
         <AdminOnly>

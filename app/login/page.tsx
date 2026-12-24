@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useAuth } from "@/lib/contexts/AuthContext";
 
+
 export default function LoginPage() {
   const { login } = useAuth();
   const [email, setEmail] = useState("");
